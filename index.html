@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Heat Email Signature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+/* VOICE practical tool and install manual for office staff: calm, exact, on-brand
+   IDEA the commissioning sheet that ships with an Applied Heat heater: the live unit, its settings, fitting steps
+   PICTURE the live signature at true size inside a white compose window
+   COLOUR white ground, warm ink, deep brand red for actions, flame orange for the rule and focus, warm stone bands
+   TYPE Michroma for the title (echoes the wordmark) + Inter for everything else
+   LAYOUT laptop: title row, settings left (sticky) beside the compose window, then install tabs, then editing guide in two columns; phone: title, preview, settings, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1f1a17,#f3eeea);--soft:light-dark(#5f5752,#bdb3ac);--panel:light-dark(#f6f2ef,#1d1816);--line:light-dark(#e2dad4,#3b332e);--flame:#ef4022;--btn:#bd1422;--good:light-dark(#1d6b3a,#7ad39a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{border-bottom:3px solid var(--flame);padding-block:clamp(18px,3vw,30px)}
+.top .wrap{display:flex;align-items:center;gap:18px}
+.chip{flex:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.chip img{display:block;width:44px;height:auto}
+h1{font:400 clamp(24px,3.6vw,38px)/1.1 Michroma,Inter,Arial,sans-serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.lede{margin:6px 0 0;color:var(--soft);max-width:64ch}
+.tool{background:var(--panel)}
+.grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+.compose{background:#fff;color:#333;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bar{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;background:#f3efec;border-bottom:1px solid #e6dfda;color:#5a524d;font:600 14px/1.4 Inter,Arial,sans-serif}
+.mail{padding:20px clamp(14px,3vw,28px) 28px;overflow-x:auto}
+.mail p{margin:0 0 16px;font:15px/1.5 Arial,Helvetica,sans-serif;color:#333}
+[hidden]{display:none!important}
+.sig,.sig *{box-sizing:content-box}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1.2 Inter,Arial,sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:#fff}
+.btn.primary:hover{background:#9c0f1b;border-color:#9c0f1b}
+.jump{font-weight:600;font-size:15px;color:var(--soft)}
+:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+.status{flex-basis:100%;min-height:1.5em;margin:0;font-size:15px;color:var(--soft)}
+.status.ok{color:var(--good)}
+.form{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.form h2{font:700 18px/1.3 Inter,Arial,sans-serif;margin:0 0 14px}
+.field{margin-bottom:14px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.hint{font-weight:400;color:var(--soft);font-size:14px}
+input[type=text],input[type=email],input[type=tel],input[type=url]{width:100%;min-height:44px;padding:10px 12px;font:16px/1.3 Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--btn);flex:none}
+.check .hint{display:block}
+details.more{border-top:1px solid var(--line);padding-top:12px;margin-bottom:16px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+h2.sec{font:700 clamp(22px,2.6vw,28px)/1.2 Inter,Arial,sans-serif;margin:0}
+h3{font:700 18px/1.3 Inter,Arial,sans-serif;margin:0 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.tab{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1.2 Inter,Arial,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pane{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.steps{margin:0;padding-left:1.5em}
+.steps li{margin:0 0 10px;padding-left:4px}
+.list{margin:0 0 20px;padding-left:1.2em}
+.list li{margin:0 0 10px}
+.tip{background:var(--panel);border-radius:12px;padding:14px 16px;font-size:15px;align-self:start}
+.tip p{margin:0 0 10px}
+.tip p:last-child{margin:0}
+.after{margin:20px 0 0;color:var(--soft)}
+kbd{font:600 13px/1 Inter,Arial,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--bg);white-space:nowrap}
+code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:5px}
+.tool code{background:var(--bg)}
+.cols{display:grid;gap:32px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+.links{width:100%;border-collapse:collapse;font-size:15px}
+.links th,.links td{text-align:left;padding:10px 8px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+.links th{font-weight:600;width:40%}
+.links td{overflow-wrap:anywhere;color:var(--soft)}
+.codehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.codehead h3{margin:0}
+textarea{width:100%;min-height:240px;margin-top:8px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre;overflow:auto;resize:vertical}
+#copybox{position:fixed;left:-10000px;top:0;width:400px;background:#fff}
+footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+footer p{margin:0}
+@media(min-width:900px){.grid{grid-template-columns:minmax(300px,360px) minmax(0,1fr);align-items:start}.form{grid-column:1;grid-row:1;position:sticky;top:20px}.view{grid-column:2;grid-row:1}.pane{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.top .wrap{align-items:flex-start}.chip img{width:36px}.btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:no-preference){.compose{transition:box-shadow .3s}.compose.flash{box-shadow:0 0 0 4px rgba(239,64,34,.35)}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <div class="chip"><img src="https://appliedheat.co.za/wp-content/uploads/2026/12/Applied-Heat-logo.png" alt="Applied Heat" width="44" height="51"></div>
+    <div>
+      <h1>Email signature</h1>
+      <p class="lede">Fill in your details, copy the signature and paste it into your email app. It works in Outlook, Gmail, Apple Mail and on phones.</p>
+    </div>
+  </div>
+</header>
+<main>
+<section class="band tool" aria-label="Signature builder">
+  <div class="wrap grid">
+    <div class="view">
+      <div class="compose" id="compose">
+        <div class="bar"><span>New message</span><span>Preview</span></div>
+        <div class="mail"><p>Kind regards,</p><div id="sig" class="sig"></div></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="copySig">Copy signature</button>
+        <button class="btn" type="button" id="copyText">Copy text version</button>
+        <a class="jump" href="#code-h">HTML code</a>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <form class="form" id="form">
+      <h2>Your details</h2>
+      <div class="field"><label for="f-name">Full name <span class="hint">shown in capitals</span></label><input id="f-name" type="text" autocomplete="name" placeholder="Elmarie Myburgh"></div>
+      <div class="field"><label for="f-title">Job title</label><input id="f-title" type="text" autocomplete="organization-title" placeholder="Commercial &amp; Finance"></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" placeholder="admin@appliedheat.co.za"></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel" placeholder="+27 11 786 4200"></div>
+      <label class="check" for="f-festive"><input id="f-festive" type="checkbox"><span>Festive banner and holiday dates<span class="hint">Untick after 18 January 2027</span></span></label>
+      <details class="more" id="linkbox">
+        <summary>Links</summary>
+        <div class="field"><label for="f-site">Website</label><input id="f-site" type="url" placeholder="https://appliedheat.co.za/"></div>
+        <div class="field"><label for="f-great">“Great” face</label><input id="f-great" type="url" placeholder="https://g.page/r/CfpWVgzZGGD3EAI/review"></div>
+        <div class="field"><label for="f-okay">“Okay” face</label><input id="f-okay" type="url" placeholder="https://appliedheat.co.za/feedback/"></div>
+        <div class="field"><label for="f-poor">“Poor” face</label><input id="f-poor" type="url" placeholder="https://appliedheat.co.za/feedback/"></div>
+        <div class="field"><label for="f-privacy">Privacy Policy</label><input id="f-privacy" type="url" placeholder="https://appliedheat.co.za/privacy-policy/"></div>
+      </details>
+      <button class="btn" type="button" id="reset">Reset to Elmarie’s details</button>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="install">
+  <div class="wrap">
+    <h2 class="sec">Install it in your email app</h2>
+    <p class="lede">Click <strong>Copy signature</strong> first, then follow the steps for the app you use.</p>
+    <div class="tabs" role="tablist" aria-label="Email apps">
+      <button class="tab" type="button" role="tab" id="t-new" aria-controls="p-new" data-p="p-new">Outlook (new) and web</button>
+      <button class="tab" type="button" role="tab" id="t-classic" aria-controls="p-classic" data-p="p-classic">Outlook classic</button>
+      <button class="tab" type="button" role="tab" id="t-mac" aria-controls="p-mac" data-p="p-mac">Outlook for Mac</button>
+      <button class="tab" type="button" role="tab" id="t-gmail" aria-controls="p-gmail" data-p="p-gmail">Gmail</button>
+      <button class="tab" type="button" role="tab" id="t-apple" aria-controls="p-apple" data-p="p-apple">Apple Mail</button>
+      <button class="tab" type="button" role="tab" id="t-phone" aria-controls="p-phone" data-p="p-phone">Phones</button>
+    </div>
+    <div id="p-new" class="pane" role="tabpanel" aria-labelledby="t-new">
+      <ol class="steps">
+        <li>Click <strong>Copy signature</strong> above.</li>
+        <li>In Outlook, select <strong>Settings</strong> (the gear icon), then <strong>Accounts</strong> &gt; <strong>Signatures</strong>.</li>
+        <li>Select <strong>New signature</strong> and name it “Applied Heat”.</li>
+        <li>Click in the empty signature box and paste (<kbd>Ctrl</kbd>+<kbd>V</kbd>, or <kbd>⌘</kbd>+<kbd>V</kbd> on a Mac).</li>
+        <li>Choose it as the default for new messages and for replies and forwards, then select <strong>Save</strong>.</li>
+      </ol>
+      <div class="tip"><p><strong>Outlook on the web</strong> (outlook.office.com) uses the same Settings page and steps.</p><p>Also using classic Outlook? Set the signature up there too, because classic Outlook keeps its own signatures.</p></div>
+    </div>
+    <div id="p-classic" class="pane" role="tabpanel" aria-labelledby="t-classic" hidden>
+      <ol class="steps">
+        <li>Click <strong>Copy signature</strong> above.</li>
+        <li>In Outlook, go to <strong>File</strong> &gt; <strong>Options</strong> &gt; <strong>Mail</strong> &gt; <strong>Signatures</strong>.</li>
+        <li>Select <strong>New</strong>, type “Applied Heat” and select <strong>OK</strong>.</li>
+        <li>Click in the <strong>Edit signature</strong> box and press <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+        <li>Under <strong>Choose default signature</strong>, pick it for <strong>New messages</strong> and <strong>Replies/forwards</strong>, then select <strong>OK</strong>.</li>
+      </ol>
+      <div class="tip"><p><strong>Images show a red X?</strong> If Outlook says “The linked image cannot be displayed”, update Office: <strong>File</strong> &gt; <strong>Office Account</strong> &gt; <strong>Update Options</strong> &gt; <strong>Update Now</strong>. Microsoft fixed this classic Outlook bug in its June 2026 updates.</p><p><strong>Images arrive as attachments?</strong> Ask IT to set the DWORD <code>Send Pictures With Document</code> to <code>0</code> under <code>HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Options\Mail</code>, so Outlook links the images instead of attaching them.</p></div>
+    </div>
+    <div id="p-mac" class="pane" role="tabpanel" aria-labelledby="t-mac" hidden>
+      <ol class="steps">
+        <li>Click <strong>Copy signature</strong> above.</li>
+        <li>In Outlook, go to <strong>Outlook</strong> &gt; <strong>Settings</strong> &gt; <strong>Signatures</strong>.</li>
+        <li>Select <strong>+</strong> to add a signature and name it “Applied Heat”.</li>
+        <li>Click in the editing box, paste (<kbd>⌘</kbd>+<kbd>V</kbd>) and select <strong>Save</strong>.</li>
+        <li>Choose it as the default for new messages and for replies and forwards.</li>
+      </ol>
+      <div class="tip"><p>Send yourself a test email afterwards to check that the logo, faces and banner load.</p></div>
+    </div>
+    <div id="p-gmail" class="pane" role="tabpanel" aria-labelledby="t-gmail" hidden>
+      <ol class="steps">
+        <li>Click <strong>Copy signature</strong> above.</li>
+        <li>In Gmail on a computer, select <strong>Settings</strong> (the gear icon) &gt; <strong>See all settings</strong>.</li>
+        <li>On the <strong>General</strong> tab, scroll to <strong>Signature</strong> and select <strong>Create new</strong>. Name it “Applied Heat”.</li>
+        <li>Click in the signature box and paste (<kbd>Ctrl</kbd>+<kbd>V</kbd> or <kbd>⌘</kbd>+<kbd>V</kbd>).</li>
+        <li>Under <strong>Signature defaults</strong>, choose it for new emails and for replies and forwards.</li>
+        <li>Scroll to the bottom and select <strong>Save Changes</strong>.</li>
+      </ol>
+      <div class="tip"><p>Gmail allows up to 10,000 characters in a signature. This one is built to stay under that, so avoid adding extra text to it.</p></div>
+    </div>
+    <div id="p-apple" class="pane" role="tabpanel" aria-labelledby="t-apple" hidden>
+      <ol class="steps">
+        <li>Open this page in Safari or Chrome on your Mac and click <strong>Copy signature</strong>.</li>
+        <li>In Mail, go to <strong>Mail</strong> &gt; <strong>Settings</strong> &gt; <strong>Signatures</strong>.</li>
+        <li>Select your account on the left, then select <strong>+</strong> and name the signature “Applied Heat”.</li>
+        <li>Untick <strong>Always match my default message font</strong>.</li>
+        <li>Click in the right-hand box, paste (<kbd>⌘</kbd>+<kbd>V</kbd>), then choose it under <strong>Choose signature</strong> and close the window.</li>
+      </ol>
+      <div class="tip"><p>Send yourself a test email afterwards to check that the logo, faces and banner load.</p></div>
+    </div>
+    <div id="p-phone" class="pane" role="tabpanel" aria-labelledby="t-phone" hidden>
+      <ol class="steps">
+        <li>Open this page on your phone and tap <strong>Copy text version</strong>.</li>
+        <li>iPhone Mail: <strong>Settings</strong> &gt; <strong>Apps</strong> &gt; <strong>Mail</strong> &gt; <strong>Signature</strong>. Outlook or Gmail app: open the app’s settings, choose your account, then <strong>Signature</strong>.</li>
+        <li>Delete the old text, paste, and go back to save it.</li>
+      </ol>
+      <div class="tip"><p>Phone apps handle simple text signatures best, so they get the text version. Emails sent from Outlook, Gmail or Apple Mail on a computer still carry the full signature.</p></div>
+    </div>
+    <p class="after">After installing, send yourself a test email and open it on your computer and your phone.</p>
+  </div>
+</section>
+
+<section class="band tool" id="edit">
+  <div class="wrap">
+    <h2 class="sec">Change names, emails and links</h2>
+    <div class="cols">
+      <div>
+        <h3>On this page</h3>
+        <ol class="steps">
+          <li>Type the name, job title, email and phone into <a href="#form">Your details</a>. The preview updates as you type, and this browser remembers it.</li>
+          <li>Click <strong>Copy signature</strong> and install it with the steps above.</li>
+          <li>To change where a link goes, open <strong>Links</strong> under Your details and paste the new web address, starting with https://.</li>
+        </ol>
+        <h3 style="margin-top:22px">Where each link goes</h3>
+        <table class="links"><tbody id="linkrows"></tbody></table>
+      </div>
+      <div>
+        <h3>In the HTML file</h3>
+        <ul class="list">
+          <li>The name, job title and email sit straight after the <code>&lt;!-- NAME --&gt;</code>, <code>&lt;!-- TITLE --&gt;</code> and <code>&lt;!-- EMAIL --&gt;</code> markers. Change the text between the tags and keep the name in capitals.</li>
+          <li>Every link is an <code>href="…"</code> value. Phone links are written <code>tel:+27117864200</code> with no spaces, and email links start with <code>mailto:</code>.</li>
+          <li>The images load from <code>appliedheat.co.za/wp-content/uploads/2026/12/</code>. Renaming or deleting those files breaks every signature.</li>
+          <li>After 18 January 2027, delete everything from <code>&lt;!-- FESTIVE START --&gt;</code> to <code>&lt;!-- FESTIVE END --&gt;</code>, or untick the festive box on this page and copy again.</li>
+        </ul>
+        <div class="codehead"><h3 id="code-h">Current HTML code</h3><button class="btn" type="button" id="copyCode">Copy HTML code</button></div>
+        <p class="status" id="status2" role="status" aria-live="polite"></p>
+        <textarea id="code" readonly spellcheck="false" aria-labelledby="code-h"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap"><p>The signature loads its images from appliedheat.co.za/wp-content/uploads/2026/12/. Keep those files in the website’s media library.</p></div>
+</footer>
+<div id="copybox" aria-hidden="true"></div>
+<script>
+{
+const PROD = 'https://appliedheat.co.za/wp-content/uploads/2026/12/';
+const FILES = {logo: ['logo.png', 'Applied-Heat-logo.png'], great: ['rate-great.png', 'signature-rate-great.png'], okay: ['rate-okay.png', 'signature-rate-okay.png'], poor: ['rate-poor.png', 'signature-rate-poor.png'], banner: ['banner.gif', 'Fiery-Christmas-banner-%E2%80%93-bauble-v5.gif']};
+const DEF = {name: 'Elmarie Myburgh', title: 'Commercial & Finance', email: 'admin@appliedheat.co.za', phone: '+27 11 786 4200', site: 'https://appliedheat.co.za/', great: 'https://g.page/r/CfpWVgzZGGD3EAI/review', okay: 'https://appliedheat.co.za/feedback/', poor: 'https://appliedheat.co.za/feedback/', privacy: 'https://appliedheat.co.za/privacy-policy/', festive: true};
+const KEYS = ['name', 'title', 'email', 'phone', 'site', 'great', 'okay', 'poor', 'privacy'];
+const URLS = ['site', 'great', 'okay', 'poor', 'privacy'];
+const STORE = 'applied-heat-signature';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const nb = s => esc(s).replace(/ /g, '&nbsp;');
+const okUrl = (u, f) => /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : f;
+const tel = p => { const d = String(p).replace(/[^\d+]/g, ''); if (d.startsWith('+')) return '+' + d.slice(1).replace(/\+/g, ''); if (d.startsWith('0')) return '+27' + d.slice(1); return d; };
+const local = k => PROD + FILES[k][1];
+const prod = k => PROD + FILES[k][1];
+const SIG = (v, img) => `<table role="presentation" border="0" cellspacing="0" cellpadding="0" width="400" style="width:400px;max-width:100%;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+  <tr>
+    <td style="padding:0;">
+      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border-collapse:collapse;">
+        <tr>
+          <td width="100" valign="middle" style="width:100px;padding:0;">
+            <a href="${esc(v.site)}" style="text-decoration:none;"><img src="${img("logo")}" width="100" height="117" alt="Applied Heat" style="display:block;width:100px;height:117px;border:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#BD1422;"></a>
+          </td>
+          <td width="22" style="width:22px;padding:0;font-size:0;line-height:0;">&nbsp;</td>
+          <td valign="middle" style="padding:2px 0 2px 20px;border-left:2px solid #EF4022;">
+            <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+              <!-- NAME -->
+              <tr><td style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:20px;font-weight:bold;letter-spacing:1px;color:#333333;">${esc(v.name.toUpperCase())}</td></tr>
+              <!-- TITLE -->
+              <tr><td style="padding:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#BD1422;">${esc(v.title)}</td></tr>
+              <tr>
+                <td style="padding:0;">
+                  <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                    <tr>
+                      <td width="20" valign="top" style="width:16px;padding:0 4px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;font-weight:bold;color:#333333;">T</td>
+                      <td valign="top" style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#666666;"><a href="tel:${esc(tel(v.phone))}" style="color:#666666;text-decoration:none;">${nb(v.phone)}</a></td>
+                    </tr>
+                    <tr>
+                      <td width="20" valign="top" style="width:16px;padding:0 4px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;font-weight:bold;color:#333333;">A</td>
+                      <td valign="top" style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#666666;"><a href="https://maps.google.com/?q=6+Lees+Street+Wynberg+Sandton+2090" style="color:#666666;text-decoration:none;">6&nbsp;Lees&nbsp;Street, Wynberg, Sandton,&nbsp;2090</a></td>
+                    </tr>
+                    <tr>
+                      <td width="20" valign="top" style="width:16px;padding:0 4px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;font-weight:bold;color:#333333;">W</td>
+                      <td valign="top" style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#666666;"><a href="${esc(v.site)}" style="color:#666666;text-decoration:none;">www.${esc(v.host)}</a></td>
+                    </tr>
+                    <!-- EMAIL -->
+                    <tr>
+                      <td width="20" valign="top" style="width:16px;padding:0 4px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;font-weight:bold;color:#333333;">E</td>
+                      <td valign="top" style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#666666;"><a href="mailto:${esc(v.email)}" style="color:#666666;text-decoration:none;">${esc(v.email)}</a></td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr><td style="padding:12px 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#BD1422;">How would you rate our customer&nbsp;service?</td></tr>
+              <tr>
+                <td style="padding:0;">
+                  <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                    <tr>
+                      <td align="center" valign="top" style="padding:0 14px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;"><a href="${esc(v.great)}" style="color:#767676;text-decoration:none;"><img src="${img("great")}" width="36" height="36" alt="" style="width:36px;height:36px;border:0;vertical-align:bottom;"><br>Great</a></td>
+                      <td align="center" valign="top" style="padding:0 14px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;"><a href="${esc(v.okay)}" style="color:#767676;text-decoration:none;"><img src="${img("okay")}" width="36" height="36" alt="" style="width:36px;height:36px;border:0;vertical-align:bottom;"><br>Okay</a></td>
+                      <td align="center" valign="top" style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;"><a href="${esc(v.poor)}" style="color:#767676;text-decoration:none;"><img src="${img("poor")}" width="36" height="36" alt="" style="width:36px;height:36px;border:0;vertical-align:bottom;"><br>Poor</a></td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#767676;">Explore our products and services at <a href="${esc(v.site)}" style="color:#BD1422;text-decoration:none;font-weight:bold;">${esc(v.host)}&nbsp;&rsaquo;</a></td>
+  </tr>
+${v.festive ? `  <!-- FESTIVE START -->
+  <tr>
+    <td style="padding:16px 0 0;">
+      <a href="${esc(v.site)}" style="text-decoration:none;"><img src="${img("banner")}" width="400" height="166" alt="Have a fiery Christmas and a blazing New Year!" style="display:block;width:100%;max-width:400px;height:auto;border:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:bold;color:#BD1422;"></a>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 14px;border:1px solid #E5E5E5;border-top:0;">
+      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border-collapse:collapse;">
+        <tr><td style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#BD1422;">Closure date</td></tr>
+        <tr><td style="padding:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#555555;">Tuesday, 15&nbsp;December&nbsp;2026</td></tr>
+        <tr><td style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#BD1422;">Reopening schedule</td></tr>
+        <tr><td style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#555555;">Monday, 11&nbsp;January&nbsp;2027: Administrative and office functions&nbsp;resume.<br>Monday, 18&nbsp;January&nbsp;2027: Full operational activities&nbsp;resume.</td></tr>
+      </table>
+    </td>
+  </tr>
+  <!-- FESTIVE END -->` : ""}
+  <tr>
+    <td style="padding:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:17px;color:#BD1422;"><strong>Please note:</strong> Our banking details have not changed. If you receive a request to change them, please call us on <a href="tel:+27117864200" style="color:#BD1422;text-decoration:underline;font-weight:bold;">+27&nbsp;11&nbsp;786&nbsp;4200</a> to confirm before making any&nbsp;payment.</td>
+  </tr>
+  <tr>
+    <td style="padding:16px 0 0;">
+      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border-collapse:collapse;">
+        <tr><td style="padding:10px 0 0;border-top:1px solid #E5E5E5;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:15px;color:#767676;">This email and any files transmitted with it are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you have received this email in error, please notify the sender immediately and delete this email from your system. Unauthorised use, disclosure, distribution, or copying of this communication is strictly prohibited and may be unlawful. By engaging in email correspondence with us, you grant us consent to use your personal information to fulfil the purpose of our communication as outlined in our Privacy Policy. Recipients should also be aware that email communications are not secure and can be intercepted, altered, or infected with malware. We encourage you to read our <a href="${esc(v.privacy)}" style="color:#767676;text-decoration:underline;">Privacy Policy</a> for more information on how we ensure the security of your personal information and what measures you can take to protect your data.</td></tr>
+      </table>
+    </td>
+  </tr>
+</table>`;
+function values() {
+  const v = {};
+  for (const k of KEYS) v[k] = ($('f-' + k).value || '').trim() || DEF[k];
+  for (const k of URLS) v[k] = okUrl(v[k], DEF[k]);
+  v.festive = $('f-festive').checked;
+  v.host = 'appliedheat.co.za';
+  try { v.host = new URL(v.site).hostname.replace(/^www\./, ''); } catch (e) {}
+  return v;
+}
+function docHTML(v) {
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Applied Heat email signature</title>\n</head>\n<body style="margin:0;padding:16px;background-color:#ffffff;">\n<!-- Applied Heat email signature. Change the text after the NAME, TITLE and EMAIL markers. After 18 January 2027, delete everything from FESTIVE START to FESTIVE END. -->\n' + SIG(v, prod) + '\n</body>\n</html>\n';
+}
+function plain(v) {
+  const L = [v.name, v.title + ' | Applied Heat', 'T ' + v.phone, 'E ' + v.email, 'W www.' + v.host];
+  if (v.festive) L.push('', 'Closed from Tuesday, 15 December 2026. Office reopens Monday, 11 January 2027; full operations resume Monday, 18 January 2027.');
+  return L.join('\n');
+}
+function render() {
+  const v = values();
+  const box = $('sig');
+  const oldBanner = box.querySelector('img[src$="bauble-v5.gif"]');
+  box.innerHTML = SIG(v, local);
+  const newBanner = box.querySelector('img[src$="bauble-v5.gif"]');
+  if (oldBanner && newBanner) newBanner.replaceWith(oldBanner);
+  $('code').value = docHTML(v);
+  const rows = [['Logo, website line and banner', v.site], ['Address', 'Google Maps'], ['“Great” face', v.great], ['“Okay” face', v.okay], ['“Poor” face', v.poor], ['Privacy Policy', v.privacy], ['Phone number', 'tel:' + tel(v.phone)], ['Email address', 'mailto:' + v.email]];
+  $('linkrows').innerHTML = rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('');
+  try { const s = {festive: v.festive}; for (const k of KEYS) s[k] = $('f-' + k).value; localStorage.setItem(STORE, JSON.stringify(s)); } catch (e) {}
+}
+function fill(s) {
+  for (const k of KEYS) $('f-' + k).value = s && typeof s[k] === 'string' ? s[k] : DEF[k];
+  $('f-festive').checked = s && typeof s.festive === 'boolean' ? s.festive : DEF.festive;
+}
+const timers = {};
+function say(id, msg, ok) {
+  const el = $(id);
+  el.textContent = msg;
+  el.className = 'status' + (ok ? ' ok' : '');
+  clearTimeout(timers[id]);
+  timers[id] = setTimeout(() => { el.textContent = ''; el.className = 'status'; }, 10000);
+}
+async function copyRich(html, text) {
+  try {
+    if (navigator.clipboard && window.ClipboardItem) {
+      await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type: 'text/html'}), 'text/plain': new Blob([text], {type: 'text/plain'})})]);
+      return true;
+    }
+  } catch (e) {}
+  const box = $('copybox');
+  box.innerHTML = html;
+  const range = document.createRange();
+  range.selectNodeContents(box);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  sel.removeAllRanges();
+  box.innerHTML = '';
+  return ok;
+}
+async function copyPlain(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.left = '-10000px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  return ok;
+}
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) {}
+fill(saved);
+render();
+let pending;
+$('form').addEventListener('input', () => { clearTimeout(pending); pending = setTimeout(render, 150); });
+$('form').addEventListener('change', render);
+$('form').addEventListener('submit', e => e.preventDefault());
+$('reset').addEventListener('click', () => { fill(null); render(); say('status', 'Back to Elmarie’s details.', true); });
+$('copySig').addEventListener('click', async () => {
+  const v = values();
+  const ok = await copyRich(SIG(v, prod), plain(v));
+  say('status', ok ? 'Signature copied. Paste it into your email app’s signature box with Ctrl+V or ⌘V.' : 'Your browser blocked copying. Open this page in Chrome, Edge or Safari and try again.', ok);
+  const c = $('compose'); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 700);
+});
+$('copyText').addEventListener('click', async () => {
+  const ok = await copyPlain(plain(values()));
+  say('status', ok ? 'Text version copied, ready for a phone app.' : 'Copying was blocked. Try again in Chrome, Edge or Safari.', ok);
+});
+$('copyCode').addEventListener('click', async () => {
+  const ok = await copyPlain($('code').value);
+  say('status2', ok ? 'HTML code copied.' : 'Copying was blocked. Click in the code box, select all and copy.', ok);
+});
+const tabs = [...document.querySelectorAll('.tab')];
+function show(id) {
+  for (const b of tabs) {
+    const on = b.dataset.p === id;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+    $(b.dataset.p).hidden = !on;
+  }
+}
+tabs.forEach((b, i) => {
+  b.addEventListener('click', () => show(b.dataset.p));
+  b.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    show(n.dataset.p);
+    n.focus();
+  });
+});
+show('p-new');
+}
+</script>
+</body>
+</html>
