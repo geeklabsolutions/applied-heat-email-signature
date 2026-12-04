@@ -260,14 +260,7 @@ const okUrl = (u, f) => /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : f;
 const tel = p => { const d = String(p).replace(/[^\d+]/g, ''); if (d.startsWith('+')) return '+' + d.slice(1).replace(/\+/g, ''); if (d.startsWith('0')) return '+27' + d.slice(1); return d; };
 const local = k => PROD + FILES[k][1];
 const prod = k => PROD + FILES[k][1];
-const SIG = (v, img) => `<table role="presentation" border="0" cellspacing="0" cellpadding="0" width="600" style="width:600px;max-width:100%;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
-${v.festive ? `  <!-- FESTIVE START -->
-  <tr>
-    <td style="padding:0 0 20px;">
-      <a href="${esc(v.site)}" style="text-decoration:none;"><img src="${img("banner")}" width="600" height="249" alt="Have a fiery Christmas and a blazing New Year! Closure date: Tuesday, 15 December 2026. Reopening: Monday, 11 January 2027 (administrative and office functions) and Monday, 18 January 2027 (full operational activities)." style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:bold;color:#BD1422;"></a>
-    </td>
-  </tr>
-  <!-- FESTIVE END -->` : ""}
+const SIG = (v, img) => `<table role="presentation" border="0" cellspacing="0" cellpadding="0" width="400" style="width:400px;max-width:100%;border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
   <tr>
     <td style="padding:0;">
       <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border-collapse:collapse;">
@@ -326,6 +319,23 @@ ${v.festive ? `  <!-- FESTIVE START -->
   <tr>
     <td style="padding:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;color:#767676;">Explore our products and services at <a href="${esc(v.site)}" style="color:#BD1422;text-decoration:none;font-weight:bold;">${esc(v.host)}&nbsp;&rsaquo;</a></td>
   </tr>
+${v.festive ? `  <!-- FESTIVE START -->
+  <tr>
+    <td style="padding:16px 0 0;">
+      <a href="${esc(v.site)}" style="text-decoration:none;"><img src="${img("banner")}" width="400" height="166" alt="Have a fiery Christmas and a blazing New Year!" style="display:block;width:100%;max-width:400px;height:auto;border:0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:bold;color:#BD1422;"></a>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 14px;border:1px solid #E5E5E5;border-top:0;">
+      <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%" style="width:100%;border-collapse:collapse;">
+        <tr><td style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#BD1422;">Closure date</td></tr>
+        <tr><td style="padding:0 0 10px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#555555;">Tuesday, 15&nbsp;December&nbsp;2026</td></tr>
+        <tr><td style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#BD1422;">Reopening schedule</td></tr>
+        <tr><td style="padding:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#555555;">Monday, 11&nbsp;January&nbsp;2027: Administrative and office functions&nbsp;resume.<br>Monday, 18&nbsp;January&nbsp;2027: Full operational activities&nbsp;resume.</td></tr>
+      </table>
+    </td>
+  </tr>
+  <!-- FESTIVE END -->` : ""}
   <tr>
     <td style="padding:16px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:17px;color:#BD1422;"><strong>Please note:</strong> Our banking details have not changed. If you receive a request to change them, please call us on <a href="tel:+27117864200" style="color:#BD1422;text-decoration:underline;font-weight:bold;">+27&nbsp;11&nbsp;786&nbsp;4200</a> to confirm before making any&nbsp;payment.</td>
   </tr>
